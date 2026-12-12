@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix Catalog Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="#top">Netflix <b>Catalog</b> Explorer</a>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#charts">Charts</a><a href="#catalog">Catalog</a><a href="#method">Method</a></nav>
+</div></div>
+
+<main id="top">
+<div class="wrap">
+<div class="hero" id="overview">
+  <p class="tag">Data analysis project</p>
+  <h1>What is inside the Netflix catalog?</h1>
+  <p class="sub">An exploration of the public Netflix Movies and TV Shows dataset: how the mix of movies and shows changed, which countries and genres lead, and how the library grew year by year.</p>
+  <ul class="stack"><li>Python</li><li>Flask</li><li>Pandas</li><li>Chart.js</li></ul>
+  <div class="kpis" id="kpis"></div>
+</div>
+</div>
+
+<div class="filters"><div class="wrap">
+  <div class="seg" role="group" aria-label="Content type">
+    <button type="button" data-type="All" aria-pressed="true">All</button>
+    <button type="button" data-type="Movie" aria-pressed="false">Movies</button>
+    <button type="button" data-type="TV Show" aria-pressed="false">TV shows</button>
+  </div>
+  <label for="year">Year added <select id="year"><option value="All">All years</option></select></label>
+  <span class="count" id="count" role="status"></span>
+</div></div>
+
+<div class="wrap">
+<section>
+  <div class="insights"><h2>Key insights</h2><ul id="insights"></ul></div>
+</section>
+
+<section id="charts" style="padding-top:0">
+  <div class="grid">
+    <div class="card"><h2>Movies vs TV shows</h2><div class="box"><canvas id="c-type" role="img" aria-label="Movies versus TV shows"></canvas></div></div>
+    <div class="card"><h2>Titles added per year</h2><div class="box"><canvas id="c-year" role="img" aria-label="Titles added per year"></canvas></div></div>
+    <div class="card"><h2>Top 10 countries</h2><div class="box"><canvas id="c-country" role="img" aria-label="Top ten countries"></canvas></div></div>
+    <div class="card"><h2>Top 10 genres</h2><div class="box"><canvas id="c-genre" role="img" aria-label="Top ten genres"></canvas></div></div>
+    <div class="card"><h2>Rating distribution</h2><div class="box"><canvas id="c-rating" role="img" aria-label="Rating distribution"></canvas></div></div>
+    <div class="card"><h2>Movie length (minutes)</h2><div class="box"><canvas id="c-duration" role="img" aria-label="Movie length histogram"></canvas></div></div>
+    <div class="card wide"><h2>Top 10 directors</h2><div class="box"><canvas id="c-director" role="img" aria-label="Top ten directors"></canvas></div></div>
+  </div>
+</section>
+
+<section id="catalog" style="padding-top:0">
+  <div class="sechead">
+    <h2>Browse the catalog</h2>
+    <label for="q" class="count" style="margin-left:0">Search <input type="search" id="q" placeholder="Title, director or country"></label>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Title</th><th>Type</th><th>Country</th><th>Year added</th><th>Rating</th><th>Length</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="pager"><span id="pinfo"></span><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+</section>
+
+<section id="method" style="padding-top:0">
+  <h2 style="margin-bottom:16px">How the analysis was done</h2>
+  <div class="method">
+    <div class="card"><h3>1. Clean</h3><p>Filled missing director, cast, country and rating values, removed duplicate rows, and converted date_added to real dates with Pandas.</p></div>
+    <div class="card"><h3>2. Reshape</h3><p>Split multi-value columns such as country and genre with explode() so each country and genre is counted separately.</p></div>
+    <div class="card"><h3>3. Serve and visualize</h3><p>A Flask API returns the numbers as JSON, and Chart.js draws one chart per question in the browser.</p></div>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Data: Kaggle, Netflix Movies and TV Shows.</div></footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
