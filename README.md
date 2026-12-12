@@ -1,5 +1,7 @@
 # Netflix Catalog Explorer
 
+**Live demo:** https://netflix-data-analysis-atw2.onrender.com
+
 A small web app that analyses the public Netflix Movies and TV Shows dataset. A **Python (Flask + Pandas) backend** cleans the data and serves it as a JSON API, and a **JavaScript frontend** (Chart.js) draws the charts, filters and searchable catalog table.
 
 ## Features
@@ -59,4 +61,5 @@ netflix-data-analysis/
 5. Split multi-value columns (country, genre, director) so each value is counted separately
 
 ## Author
-Your Name | [GitHub](https://github.com/your-username)
+Riten Patel | [GitHub](https://github.com/priten194-maker)
+
